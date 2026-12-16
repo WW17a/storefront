@@ -1,0 +1,35 @@
+{
+  "navigation": {
+    "home": "Home",
+    "products": "Products",
+    "backToStorefront": "Back to Storefront"
+  },
+  "product": {
+    "addToCart": "Add to Cart",
+    "description": "Product Description",
+    "price": "Price",
+    "details": "View Details",
+    "favorites": "Favorites",
+    "saveToWishlist": "Save to Wishlist",
+    "itemsInCart": "{count, plural, =0 {Cart is empty (0 items)} one {# item in cart} other {# items in cart}}",
+    "unitsAvailable": "{count, plural, one {Only 1 unit left in stock} other {# units available}}",
+    "onlyOneLeft": "Only 1 unit left in stock",
+    "outOfStock": "Out of stock",
+    "notFound": "Product not found",
+    "batchDate": "Field Batch Date",
+    "testedAt": "Tested At",
+    "rating": "Rating",
+    "specsTitle": "Field Specs & Material Durability",
+    "specsBody": "Articulated elbows, helmet-compatible storm hood, and two-way pit zippers for rapid heat venting."
+  },
+  "actions": {
+    "loading": "Loading products...",
+    "search": "Search",
+    "viewAll": "View All"
+  },
+  "footer": {
+    "builtFor": "Built for practicing i18n, RTL & React Query.",
+    "localeLabel": "Locale",
+    "currencyLabel": "Currency"
+  }
+}
