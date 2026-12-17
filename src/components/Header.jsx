@@ -16,8 +16,8 @@ export default function Header() {
           to={`/${brand.id}/${locale}`}
           className="flex items-center gap-3 no-underline"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-white">
-            {brand.id === "nawab" ? "🍃" : "⛰️"}
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-sm font-black tracking-wide text-white">
+            {brand.id === "nawab" ? "NT" : "LG"}
           </div>
           <div className="leading-tight">
             <p className="text-sm font-extrabold text-gray-900 sm:text-base">
@@ -37,7 +37,10 @@ export default function Header() {
                   : "text-gray-700 hover:bg-white/70"
               }`}
             >
-              ☕ Nawab Tea
+              <span className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded bg-emerald-800 text-[10px] font-black text-white">
+                N
+              </span>
+              Nawab Tea
             </Link>
             <Link
               to={`/gear/${locale}${restPath}`}
@@ -47,7 +50,10 @@ export default function Header() {
                   : "text-gray-700 hover:bg-white/70"
               }`}
             >
-              🧭 Lahore Gear
+              <span className="mr-1 inline-flex h-5 w-5 items-center justify-center rounded bg-slate-800 text-[10px] font-black text-white">
+                LG
+              </span>
+              Lahore Gear
             </Link>
           </div>
 

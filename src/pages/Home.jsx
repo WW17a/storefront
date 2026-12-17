@@ -53,8 +53,8 @@ function Home() {
               className="relative flex min-h-[200px] items-center justify-center bg-[var(--brand-primary)] sm:min-h-[260px] md:h-full md:min-h-0"
               aria-hidden="true"
             >
-              <div className="flex h-28 w-28 items-center justify-center rounded-full bg-white/10 text-4xl sm:h-36 sm:w-36 sm:text-5xl">
-                {brand.id === "nawab" ? "🍵" : "🏔️"}
+              <div className="flex h-28 w-28 items-center justify-center rounded-3xl border border-white/20 bg-white/10 text-3xl font-black tracking-widest text-white sm:h-36 sm:w-36 sm:text-4xl">
+                {brand.id === "nawab" ? "NT" : "LG"}
               </div>
             </div>
           </div>

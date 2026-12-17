@@ -5,26 +5,33 @@ export default function BrandSwitcher() {
   const { brand, locale } = useBrand();
 
   return (
-    <div className="flex items-center gap-1 rounded-xl bg-black/5 p-1">
+    <div className="flex items-center gap-2 rounded-xl bg-black/5 p-1">
       <Link
         to={`/nawab/${locale}`}
-        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+        className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold no-underline transition ${
           brand.id === "nawab"
-            ? "bg-[var(--brand-primary)] text-white shadow"
-            : "text-gray-700 hover:bg-white/60"
+            ? "bg-white text-gray-900 shadow-sm"
+            : "text-gray-600 hover:bg-white/60"
         }`}
       >
-        ☕ Nawab Tea
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-800 text-xs font-black text-white">
+          N
+        </span>
+        Nawab Tea
       </Link>
+
       <Link
         to={`/gear/${locale}`}
-        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+        className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold no-underline transition ${
           brand.id === "gear"
-            ? "bg-[var(--brand-primary)] text-white shadow"
-            : "text-gray-700 hover:bg-white/60"
+            ? "bg-white text-gray-900 shadow-sm"
+            : "text-gray-600 hover:bg-white/60"
         }`}
       >
-        🧭 Lahore Gear
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-xs font-black text-white">
+          LG
+        </span>
+        Lahore Gear
       </Link>
     </div>
   );
