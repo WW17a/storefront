@@ -32,11 +32,17 @@ export default function ProductCard({
             srcSet={product.imageSrcSet?.webp}
             sizes="(max-width: 768px) 100vw, 400px"
           />
+
           <img
-            src={product.image}
+            src={`${product.image}?auto=format&fit=crop&w=400&q=75`}
+            srcSet={`
+    ${product.image}?auto=format&fit=crop&w=400&q=75 400w,
+    ${product.image}?auto=format&fit=crop&w=800&q=75 800w
+  `}
+            sizes="(max-width: 768px) 100vw, 400px"
             alt={product.name[locale]}
-            width="800"
-            height="600"
+            width="400"
+            height="252"
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             className="h-full w-full object-cover"

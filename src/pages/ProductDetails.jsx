@@ -4,6 +4,7 @@ import { useBrand } from "../providers/BrandProvider";
 import { useProduct } from "../hooks/useProducts";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
 
 function ProductDetails() {
   const { brand, locale } = useBrand();
@@ -61,6 +62,12 @@ function ProductDetails() {
 
   return (
     <div className="min-h-screen bg-[var(--brand-background)] text-[var(--brand-text)]">
+      <SEO
+        title={`${product.name[locale]} | ${brand.name}`}
+        description={product.description[locale]}
+        image={product.image}
+      />
+
       <Header />
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">

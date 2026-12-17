@@ -5,9 +5,11 @@ import { useProducts, useToggleFavorite } from "../hooks/useProducts";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ProductCard from "../components/ProductCard";
+import SEO from "../components/SEO";
 
 function Home() {
   const { brand, locale } = useBrand();
+
   const { t } = useTranslation(brand.id);
   const isRTL = locale === "ar";
 
@@ -23,8 +25,20 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-[var(--brand-background)] text-[var(--brand-text)]">
+      <SEO
+        title={
+          locale === "ar"
+            ? `${brand.name} | متجر إلكتروني`
+            : `${brand.name} | Online Shopping Store`
+        }
+        description={
+          locale === "ar"
+            ? `اكتشف منتجات ${brand.name} وتسوق عبر الإنترنت.`
+            : `Explore quality products from ${brand.name}. Shop online and discover our collection.`
+        }
+      />
+      ;
       <Header />
-
       <main>
         <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
           <div className="grid overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm md:h-[400px] md:grid-cols-2">
@@ -130,7 +144,6 @@ function Home() {
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );
