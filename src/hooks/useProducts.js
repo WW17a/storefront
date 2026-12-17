@@ -5,25 +5,25 @@ import {
   toggleFavoriteApi,
 } from "../api/products";
 
-export function useProducts(brandId, locale, page = 1) {
+export function useProducts(brandId, page = 1) {
   return useQuery({
-    queryKey: ["products", brandId, locale, page],
+    queryKey: ["products", brandId, page],
     queryFn: () => getProducts({ brandId, page }),
     enabled: Boolean(brandId),
     staleTime: 60 * 1000,
   });
 }
 
-export function useProduct(brandId, locale, productId) {
+export function useProduct(brandId, productId) {
   return useQuery({
-    queryKey: ["product", brandId, locale, productId],
+    queryKey: ["product", brandId, productId],
     queryFn: () => getProductById({ brandId, productId }),
     enabled: Boolean(brandId && productId),
     staleTime: 60 * 1000,
   });
 }
 
-export function useToggleFavorite(brandId, locale, page = 1) {
+export function useToggleFavorite(brandId, page = 1) {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -32,18 +32,17 @@ export function useToggleFavorite(brandId, locale, page = 1) {
 
     onMutate: async ({ productId, isFavorite }) => {
       await queryClient.cancelQueries({
-        queryKey: ["products", brandId, locale, page],
+        queryKey: ["products", brandId, page],
       });
 
       const previousProducts = queryClient.getQueryData([
         "products",
         brandId,
-        locale,
         page,
       ]);
 
       queryClient.setQueryData(
-        ["products", brandId, locale, page],
+        ["products", brandId, page],
         (oldData) => {
           if (!oldData) return oldData;
           return {
@@ -61,7 +60,7 @@ export function useToggleFavorite(brandId, locale, page = 1) {
     onError: (_err, _variables, context) => {
       if (context && context.previousProducts) {
         queryClient.setQueryData(
-          ["products", brandId, locale, page],
+          ["products", brandId, page],
           context.previousProducts,
         );
       }
@@ -69,7 +68,7 @@ export function useToggleFavorite(brandId, locale, page = 1) {
 
     onSettled: () => {
       queryClient.invalidateQueries({
-        queryKey: ["products", brandId, locale, page],
+        queryKey: ["products", brandId, page],
       });
     },
   });

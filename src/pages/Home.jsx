@@ -11,8 +11,8 @@ function Home() {
   const { t } = useTranslation(brand.id);
   const isRTL = locale === "ar";
 
-  const { data, isPending, isError, error } = useProducts(brand.id, locale);
-  const toggleFavorite = useToggleFavorite(brand.id, locale);
+  const { data, isPending, isError, error } = useProducts(brand.id);
+  const toggleFavorite = useToggleFavorite(brand.id);
 
   const formatPrice = (price) =>
     new Intl.NumberFormat(locale, {
@@ -112,12 +112,13 @@ function Home() {
 
             {data && (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {data.items.map((product) => (
+                {data.items.map((product, index) => (
                   <ProductCard
                     key={product.id}
                     product={product}
                     brand={brand}
                     locale={locale}
+                    priority={index === 0}
                     formatPrice={formatPrice}
                     onToggleFavorite={(productId, isFavorite) =>
                       toggleFavorite.mutate({ productId, isFavorite })

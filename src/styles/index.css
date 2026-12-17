@@ -26,6 +26,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  line-height: 1.5;
   background: var(--brand-background);
   color: var(--brand-text);
 }
@@ -45,5 +46,4 @@ img {
 }
 html[lang="ar"] body {
   font-family: Tahoma, Arial, sans-serif;
-  line-height: 1.7;
 }

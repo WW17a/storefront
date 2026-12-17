@@ -16,7 +16,7 @@ function ProductDetails() {
     isPending,
     isError,
     error,
-  } = useProduct(brand.id, locale, productId);
+  } = useProduct(brand.id, productId);
 
   const formatPrice = (price) =>
     new Intl.NumberFormat(locale, {

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from "react";
+import { createContext, useContext, useLayoutEffect } from "react";
 import { Navigate, Outlet, useParams } from "react-router-dom";
 import i18n from "../i18n";
 import { getBrand } from "../brands";
@@ -18,7 +18,7 @@ function BrandProvider() {
   const brand = getBrand(brandId);
   const isValidLocale = ["en", "ar"].includes(locale);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!brand || !isValidLocale) return;
 
     const root = document.documentElement;

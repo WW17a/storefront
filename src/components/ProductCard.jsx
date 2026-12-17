@@ -5,6 +5,7 @@ export default function ProductCard({
   product,
   brand,
   locale,
+  priority = false,
   formatPrice,
   onToggleFavorite,
 }) {
@@ -19,8 +20,8 @@ export default function ProductCard({
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:shadow-md">
-      <div className="relative h-52 bg-[var(--brand-primary)]">
-        <picture>
+      <div className="relative h-52 overflow-hidden bg-[var(--brand-primary)]">
+        <picture className="block h-full w-full">
           <source
             type="image/avif"
             srcSet={product.imageSrcSet?.avif}
@@ -31,17 +32,15 @@ export default function ProductCard({
             srcSet={product.imageSrcSet?.webp}
             sizes="(max-width: 768px) 100vw, 400px"
           />
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-gray-100">
-            <img
-              src={product.image}
-              alt={product.name[locale]}
-              width="800"
-              height="600"
-              loading="eager"
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-          </div>
+          <img
+            src={product.image}
+            alt={product.name[locale]}
+            width="800"
+            height="600"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            className="h-full w-full object-cover"
+          />
         </picture>
 
         <button
